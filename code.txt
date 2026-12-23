@@ -1,0 +1,19 @@
+Day 2: Production Backend, Data Pipelines & Cost Architecture
+Architected the decoupled serverless production backend using Amazon API Gateway, AWS Lambda with response streaming, and Amazon Bedrock (Nova Lite) behind the hybrid routing layer.
+
+Designed the production state and ingestion layer using Amazon DynamoDB for session persistence and structured product specifications, paired with an offline batch extraction pipeline for processing new manuals.
+
+Modeled production AWS infrastructure costs, comparing $0 Always Free Lambda and DynamoDB tiers against ~$1–$9/month hybrid Bedrock Nova Lite setups while avoiding high-fixed-cost traps such as OpenSearch Serverless.
+
+Integrated latency and token-efficiency mechanisms into the architecture, including Amazon Bedrock prompt caching and zero-retraining PDF/manual text parsing workflows.
+
+Day 3: Guardrails, Observability & AWS Team Governance
+Defined production guardrail and reliability layers covering out-of-scope query rejection, Hinglish/Hindi-to-English response handling, PII protection, and fallback logic for throttling or timeouts.
+
+Outlined production observability and quality validation standards using CloudWatch monitoring, invocation logging, and a 50-query test suite to benchmark latency, token usage, and routing accuracy.
+
+Established clear architectural ownership and collaboration boundaries between AI Engineering and Cloud Infrastructure teams operating within a shared AWS account.
+
+Designed multi-environment governance and deployment workflows covering scoped least-privilege IAM access, a shared Git repository, and isolated dev and prod environments.
+
+Day 4: Client Integration, Multimodal Pipelines & Lifecycle ResilienceDefined the Flutter-to-AWS API contract and streaming transport architecture, utilizing Amazon API Gateway (STREAM transfer mode) and Bedrock ConverseStream to deliver incremental tokens over lightweight JSON payloads (message, session_id, and QR/app context) without bloating mobile app size.   Mapped end-to-end multimodal and comparison query flows—routing image-based lock identification and troubleshooting requests to the vision pipeline while directing multi-lock comparison queries to structured spec lookups rather than raw manual retrieval.Designed the knowledge base versioning and catalog onboarding workflow so new smart-lock models can be parsed, validated against the regression suite, and promoted from dev to prod with zero downtime or model retraining.Specified session lifecycle and cost-protection controls, including DynamoDB TTL expiration, sliding-window conversation truncation to cap token growth, API Gateway rate limiting, and emergency endpoint pause mechanisms (AWS_IAM auth restrictions or zero concurrency).  
